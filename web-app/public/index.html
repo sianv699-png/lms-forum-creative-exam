@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMS Discussion Forum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LMS Discussion Forum</h1>
+  <p>Manage discussion forum posts (Node.js + PostgreSQL)</p>
+</header>
+
+<main>
+  <div id="message" class="message"></div>
+
+  <!-- Add / edit form -->
+  <section class="card">
+    <h2 id="form-title">Add new post</h2>
+    <form id="post-form">
+      <input type="hidden" id="post-id">
+      <div class="row">
+        <input id="title" placeholder="Title" required>
+        <input id="author" placeholder="Author" required>
+        <input id="course" placeholder="Course" required>
+      </div>
+      <textarea id="content" placeholder="Content" rows="3" required></textarea>
+      <div class="row">
+        <button type="submit" id="submit-btn">Add post</button>
+        <button type="button" id="cancel-btn" class="secondary hidden">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Find one post by id -->
+  <section class="card">
+    <h2>Find post by id</h2>
+    <div class="row">
+      <input id="search-id" type="number" min="1" placeholder="Post id">
+      <button type="button" id="search-btn">Find</button>
+      <button type="button" id="show-all-btn" class="secondary">Show all</button>
+    </div>
+  </section>
+
+  <!-- List of posts -->
+  <section class="card">
+    <h2>Posts</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Title</th><th>Author</th><th>Course</th><th>Content</th><th>Created</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="post-list"></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

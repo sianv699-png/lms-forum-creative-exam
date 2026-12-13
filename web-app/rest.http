@@ -1,0 +1,35 @@
+### Get all posts
+GET http://localhost:3000/items
+
+### Get one post
+GET http://localhost:3000/items/1
+
+### Create a post → 201
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{ "title": "Lab 5 question", "author": "Viktoriya Shiyan", "content": "Is MongoDB Atlas allowed?", "course": "ICT" }
+
+### Create with an empty field → 400
+POST http://localhost:3000/items
+Content-Type: application/json
+
+{ "title": "", "author": "X", "content": "Y", "course": "ICT" }
+
+### Full update (PUT)
+PUT http://localhost:3000/items/1
+Content-Type: application/json
+
+{ "title": "Question about Lab 3 (updated)", "author": "Aigerim Sadykova", "content": "How do we connect to the database?", "course": "ICT" }
+
+### Partial update (PATCH) → only the course changes
+PATCH http://localhost:3000/items/1
+Content-Type: application/json
+
+{ "course": "OOP" }
+
+### Delete → 204
+DELETE http://localhost:3000/items/2
+
+### Not found → 404
+GET http://localhost:3000/items/999

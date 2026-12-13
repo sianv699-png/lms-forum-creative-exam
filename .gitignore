@@ -1,0 +1,12 @@
+# dependencies and build output
+node_modules/
+target/
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# secrets (passwords and connection strings)
+.env
+db.properties
